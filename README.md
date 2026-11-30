@@ -17,3 +17,9 @@ mkdir -p app/src/main/jniLibs/arm64-v8a mkdir -p app/src/main/jniLibs/armeabi-v7
 +x gradlew ./gradlew assembleDebug
 - name: Upload Downloadable APK uses: actions/upload-artifact@v4 with: name:
 Tal-Bot-Chessis-APK path: app/build/outputs/apk/debug/app-debug.apk
+plugins { id 'com.android.application' }
+android { namespace 'com.talbot.chessengine' compileSdk 34
+defaultConfig { applicationId "com.talbot.chessengine" minSdk 24 targetSdk 34 versionCode 1
+versionName "1.0" }
+buildTypes { release { minifyEnabled false } }
+packagingOptions { jniLibs { useLegacyPackaging = true } } }
