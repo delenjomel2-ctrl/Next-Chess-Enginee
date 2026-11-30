@@ -26,3 +26,14 @@ packagingOptions { jniLibs { useLegacyPackaging = true } } }
 buildscript { repositories { google() mavenCentral() } dependencies { classpath
 'com.android.tools.build:gradle:8.2.2' } }
 allprojects { repositories { google() mavenCentral() } }
+<?xml version="1.0" encoding="utf-8"?> <manifest
+xmlns:android="http://schemas.android.com/apk/res/android"
+package="com.talbot.chessengine">
+<application android:allowBackup="true" android:label="Tal-Bot Chess Engine"
+android:supportsRtl="true">
+<!-- Open Exchange (OEX) Provider so Chessis automatically discovers Tal-Bot --> <provider
+android:name="com.kalab.chess.enginesupport.ChessEngineProvider"
+android:authorities="com.talbot.chessengine.provider" android:exported="true"> <intent-filter>
+<action android:name="intent.chess.provider.ENGINE" /> </intent-filter> <meta-data
+android:name="chess.provider.engine.list" android:resource="@xml/enginelist" /> </provider>
+</application> </manifest>
