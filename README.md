@@ -23,3 +23,6 @@ defaultConfig { applicationId "com.talbot.chessengine" minSdk 24 targetSdk 34 ve
 versionName "1.0" }
 buildTypes { release { minifyEnabled false } }
 packagingOptions { jniLibs { useLegacyPackaging = true } } }
+buildscript { repositories { google() mavenCentral() } dependencies { classpath
+'com.android.tools.build:gradle:8.2.2' } }
+allprojects { repositories { google() mavenCentral() } }
