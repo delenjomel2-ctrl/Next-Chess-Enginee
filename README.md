@@ -1,0 +1,19 @@
+name: Build Tal-Bot OEX APK
+on: workflow_dispatch: push: branches: [ main, master ]
+jobs: build: runs-on: ubuntu-latest
+steps: - name: Checkout repository uses: actions/checkout@v4
+- name: Set up JDK 17 uses: actions/setup-java@v4 with: java-version: '17' distribution:
+'temurin'
+- name: Setup Android SDK & NDK uses: android-actions/setup-android@v3
+- name: Install NDK run: sdkmanager --install "ndk;26.1.10909125"
+- name: Compile tal_engine.cpp to Android arm64-v8a & armeabi-v7a run: |
+NDK_BIN=$ANDROID_HOME/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/bin
+mkdir -p app/src/main/jniLibs/arm64-v8a mkdir -p app/src/main/jniLibs/armeabi-v7a
+# Compile 64-bit ARM (Modern Android phones) $NDK_BIN/aarch64-linux-android24-clang++
+-O3 -std=c++17 -static-libstdc++ tal_engine.cpp -o app/src/main/jniLibs/arm64-v8a/libtalbot.so
+# Compile 32-bit ARM (Older Android phones) $NDK_BIN/armv7a-linux-androideabi24-clang++
+-O3 -std=c++17 -static-libstdc++ tal_engine.cpp -o app/src/main/jniLibs/armeabi-v7a/libtalbot.so
+- name: Initialize Gradle Wrapper & Build APK run: | gradle wrapper --gradle-version 8.5 chmod
++x gradlew ./gradlew assembleDebug
+- name: Upload Downloadable APK uses: actions/upload-artifact@v4 with: name:
+Tal-Bot-Chessis-APK path: app/build/outputs/apk/debug/app-debug.apk
