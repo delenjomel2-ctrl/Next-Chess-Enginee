@@ -37,3 +37,5 @@ android:authorities="com.talbot.chessengine.provider" android:exported="true"> <
 <action android:name="intent.chess.provider.ENGINE" /> </intent-filter> <meta-data
 android:name="chess.provider.engine.list" android:resource="@xml/enginelist" /> </provider>
 </application> </manifest>
+<?xml version="1.0" encoding="utf-8"?> <engines> <engine name="Tal-Bot Speculative 1.0"
+filename="libtalbot.so" protocol="uci" /> </engines>
